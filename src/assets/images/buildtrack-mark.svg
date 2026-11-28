@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="160" height="130" viewBox="0 0 160 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="hard_hat_gear_icon 1" clip-path="url(#clip0_0_16)">
+<path id="Vector" d="M35 72V57C35 32 55 14 80 14C105 14 125 32 125 57V72" stroke-width="7" stroke-linecap="round" stroke="#0B2340"/>
+<path id="Vector_2" d="M25 73H135" stroke-width="7" stroke-linecap="round" stroke="#0B2340"/>
+<path id="Vector_3" d="M42 57H118" stroke-width="7" stroke-linecap="round" stroke="#0B2340"/>
+<path id="Vector_4" d="M55 31V57M80 16V57M105 31V57" stroke-width="7" stroke-linecap="round" stroke="#0B2340"/>
+<path id="Vector_5" d="M121 105C133.703 105 144 94.7025 144 82C144 69.2975 133.703 59 121 59C108.297 59 98 69.2975 98 82C98 94.7025 108.297 105 121 105Z" fill="#F5A800"/>
+<path id="Vector_6" d="M121 92C126.523 92 131 87.5228 131 82C131 76.4772 126.523 72 121 72C115.477 72 111 76.4772 111 82C111 87.5228 115.477 92 121 92Z" fill="white"/>
+<path id="Vector_7" d="M121 52V45M121 119V112M91 82H84M158 82H151M100 61L95 56M147 103L142 98M142 61L147 56M95 103L100 98" stroke-width="7" stroke-linecap="round" stroke="#F5A800"/>
+</g>
+<defs>
+<clipPath id="clip0_0_16">
+<rect width="160" height="130" fill="white"/>
+</clipPath>
+</defs>
+</svg>

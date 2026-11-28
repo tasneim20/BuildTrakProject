@@ -1,0 +1,18 @@
+<main class="auth-page">
+  <section class="auth-panel" [attr.aria-label]="title">
+    <div class="auth-card">
+      <img class="auth-brand-mark" [src]="brandImage" width="160" height="130" alt="BuildTrack" />
+
+      <header class="auth-intro">
+        <h1>{{ title }}</h1>
+        <p>{{ subtitle }}</p>
+      </header>
+
+      <ng-content />
+    </div>
+  </section>
+
+  <aside class="auth-hero-panel" aria-label="BuildTrack construction project overview">
+    <img class="auth-hero-image" [src]="heroImage" alt="" width="759" height="1024" />
+  </aside>
+</main>

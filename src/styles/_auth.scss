@@ -1,0 +1,94 @@
+.auth-form {
+  margin-top: 24px;
+}
+
+.auth-field {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+
+  --mdc-outlined-text-field-container-shape: var(--radius-lg);
+  --mdc-outlined-text-field-outline-color: var(--border-navy);
+  --mdc-outlined-text-field-hover-outline-color: var(--color-navy);
+  --mdc-outlined-text-field-focus-outline-color: var(--color-blue);
+  --mdc-outlined-text-field-label-text-color: var(--color-navy);
+  --mdc-outlined-text-field-focus-label-text-color: var(--color-blue);
+  --mdc-outlined-text-field-input-text-color: var(--color-navy);
+  --mdc-outlined-text-field-input-text-placeholder-color: var(--color-muted);
+}
+
+.auth-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.auth-text-button {
+  color: var(--color-blue) !important;
+  font-size: 18px;
+}
+
+.auth-remember-control {
+  color: var(--color-navy);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.auth-primary-button,
+.auth-google-button {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  border-radius: var(--radius-lg) !important;
+  font-size: 18px;
+}
+
+.auth-primary-button {
+  margin-top: 32px;
+  background: var(--color-navy) !important;
+  color: var(--color-white) !important;
+}
+
+.auth-google-button {
+  margin-top: 16px;
+  border-color: var(--border-navy) !important;
+  color: var(--color-navy) !important;
+}
+
+.auth-submit-message {
+  margin: 16px 0 0;
+  color: var(--color-navy);
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-create-account {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 36px 0 0;
+  color: var(--color-navy);
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .auth-form-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .auth-create-account {
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .auth-text-button,
+  .auth-remember-control,
+  .auth-primary-button,
+  .auth-google-button {
+    font-size: 16px;
+  }
+}

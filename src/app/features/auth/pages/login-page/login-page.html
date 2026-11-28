@@ -1,0 +1,79 @@
+<app-auth-layout title="Welcome Back" subtitle="Login to your account">
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <mat-form-field appearance="outline" class="auth-field">
+      <mat-label>Email</mat-label>
+
+      <input
+        matInput
+        autocomplete="email"
+        formControlName="email"
+        inputmode="email"
+        name="email"
+        placeholder="email"
+        type="email"
+      />
+
+      @if (email.hasError('required') && (email.touched || hasSubmitted())) {
+        <mat-error>Email is required.</mat-error>
+      }
+
+      @if (email.hasError('email') && (email.touched || hasSubmitted())) {
+        <mat-error>Enter a valid email address.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="auth-field">
+      <mat-label>Password</mat-label>
+
+      <input
+        matInput
+        autocomplete="current-password"
+        formControlName="password"
+        name="password"
+        placeholder="password"
+        type="password"
+      />
+
+      @if (password.hasError('required') && (password.touched || hasSubmitted())) {
+        <mat-error>Password is required.</mat-error>
+      }
+
+      @if (password.hasError('minlength') && (password.touched || hasSubmitted())) {
+        <mat-error>Password must be at least 8 characters.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="auth-form-actions">
+      <button mat-button class="auth-text-button" type="button">Forgot password?</button>
+
+      <mat-checkbox class="auth-remember-control" formControlName="rememberMe">
+        Remember me
+      </mat-checkbox>
+    </div>
+
+    <button mat-flat-button class="auth-primary-button" [disabled]="isSubmitting()" type="submit">
+      {{ isSubmitting() ? 'Logging in…' : 'Login' }}
+    </button>
+
+    <button
+      mat-stroked-button
+      class="auth-google-button"
+      type="button"
+      (click)="startGoogleSignIn()"
+    >
+      Login with Google account
+    </button>
+
+    @if (submitMessage(); as message) {
+      <p class="auth-submit-message" aria-live="polite">
+        {{ message }}
+      </p>
+    }
+  </form>
+
+  <p class="auth-create-account">
+    <span>Don’t have an account?</span>
+
+    <button mat-button class="auth-text-button" type="button">Create account</button>
+  </p>
+</app-auth-layout>

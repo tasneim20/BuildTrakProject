@@ -1,0 +1,189 @@
+<div class="dashboard-layout">
+  <!-- Mobile Overlay -->
+  @if (isSidebarOpen) {
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+  }
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.sidebar-open]="isSidebarOpen">
+    <!-- Brand -->
+
+    <div class="sidebar-brand">
+      <svg
+        class="brand-logo"
+        viewBox="0 0 100 100"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="BuildTrack Logo"
+      >
+        <!-- Separate circular arrow on the left -->
+        <path
+          d="M35 76 A32 32 0 0 1 35 19"
+          fill="none"
+          stroke="#D1D5DB"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M27 16 L38 12 L38 26"
+          fill="none"
+          stroke="#D1D5DB"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Building -->
+        <path d="M49 67 V40 A17 17 0 0 1 83 40 V67" fill="none" stroke="#FFFFFF" stroke-width="4" />
+
+        <path
+          d="M46 68 H86 M58 34 V64 M66 25 V64 M75 34 V64"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="3"
+        />
+
+        <!-- Sun -->
+        <circle cx="85" cy="47" r="8" fill="#F5A623" />
+
+        <g stroke="#F5A623" stroke-width="3" stroke-linecap="round">
+          <path d="M85 34 V30" />
+          <path d="M85 64 V60" />
+          <path d="M72 47 H68" />
+          <path d="M98 47 H94" />
+        </g>
+      </svg>
+
+      <div class="brand-info">
+        <h2>BuildTrack</h2>
+        <span>PROJECT CONTROL SYSTEM</span>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-navigation">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+        (click)="closeSidebar()"
+      >
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">◷</span>
+        <span>Phases</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">☑</span>
+        <span>Tasks</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♙</span>
+        <span>Contractors</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">▤</span>
+        <span>Materials</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">$</span>
+        <span>Expenses</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">⚠</span>
+        <span>Issues</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">▧</span>
+        <span>Documents</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♧</span>
+        <span>Team</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">♧</span>
+        <span>Notifications</span>
+      </a>
+
+      <a class="nav-item">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom -->
+    <div class="sidebar-bottom">
+      <button class="nav-item">
+        <span class="nav-icon">↪</span>
+        <span>Logout</span>
+      </button>
+
+      <button class="nav-item">
+        <span class="nav-icon">?</span>
+        <span>Help</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          class="menu-toggle"
+          type="button"
+          (click)="toggleSidebar()"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+
+        <div class="welcome-message">
+          <h2>Hello, Mr. Ahmad!</h2>
+          <p>Here's what's happening with your projects.</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" placeholder="Search projects..." aria-label="Search projects" />
+        </div>
+
+        <button class="topbar-icon" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="user-profile">
+          <div class="user-avatar">AA</div>
+
+          <div class="user-info">
+            <strong>Ahmad Ali</strong>
+            <span>Project Manager</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

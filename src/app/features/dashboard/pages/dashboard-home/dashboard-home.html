@@ -1,0 +1,207 @@
+<div class="dashboard-home">
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <h1>Dashboard Overview</h1>
+      <p>Monitor your construction projects and performance.</p>
+    </div>
+
+    <button class="date-filter">
+      <span>▦</span>
+      Last 6 months
+      <span>⌄</span>
+    </button>
+  </div>
+
+  <!-- Statistics -->
+
+  <section class="statistics-grid">
+    @for (stat of statistics; track stat.title) {
+      <article class="stat-card">
+        <div class="stat-icon" [class]="stat.type">
+          {{ stat.icon }}
+        </div>
+
+        <div class="stat-info">
+          <h2>{{ stat.value ?? '—' }}</h2>
+          <p>{{ stat.title }}</p>
+        </div>
+      </article>
+    }
+  </section>
+
+  <!-- Main Dashboard Grid -->
+  <section class="dashboard-grid">
+    <!-- Overall Progress -->
+    <article class="dashboard-card progress-card">
+      <div class="card-heading">
+        <h3>Overall Progress</h3>
+        <button aria-label="More options">···</button>
+      </div>
+
+      <div class="progress-content">
+        <div class="progress-circle">
+          <svg viewBox="0 0 160 160">
+            <circle class="circle-track" cx="80" cy="80" r="66" />
+
+            <circle class="circle-value" cx="80" cy="80" r="66" pathLength="100" />
+          </svg>
+
+          <div class="circle-label">
+            {{ overallProgress !== null ? overallProgress + '%' : '—' }}
+            <span>COMPLETED</span>
+          </div>
+        </div>
+
+        <div class="progress-legend">
+          <p>No progress data available</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Projects -->
+    <article class="dashboard-card projects-card">
+      <div class="card-heading">
+        <h3>Projects in Progress</h3>
+        <button class="view-all">View All →</button>
+      </div>
+
+      <div class="project-list">
+        @for (project of projects; track project.name) {
+          <div class="project-item">
+            <div class="project-thumbnail">▧</div>
+
+            <div class="project-details">
+              <div class="project-title">
+                <div>
+                  <h4>{{ project.name }}</h4>
+                  <p>{{ project.location }}</p>
+                </div>
+
+                <span class="project-percentage"> {{ project.progress }}% </span>
+              </div>
+
+              <div class="project-progress">
+                <div class="project-progress-value" [style.width.%]="project.progress"></div>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="empty-state">No projects available yet.</div>
+        }
+      </div>
+    </article>
+
+    <!-- Recent Activity -->
+    <article class="dashboard-card activity-card">
+      <div class="card-heading">
+        <h3>Recent Activity</h3>
+        <button aria-label="More options">···</button>
+      </div>
+
+      <div class="activity-list">
+        @for (activity of activities; track $index) {
+          <div class="activity-item">
+            <div class="activity-icon">{{ activity.icon }}</div>
+
+            <div class="activity-details">
+              <h4>{{ activity.title }}</h4>
+              <p>{{ activity.project }}</p>
+            </div>
+
+            <span class="activity-time">{{ activity.time }}</span>
+          </div>
+        } @empty {
+          <div class="empty-state">No recent activities.</div>
+        }
+      </div>
+    </article>
+
+    <!-- Income vs Expenses -->
+    <article class="dashboard-card finance-card">
+      <div class="card-heading">
+        <h3>Income vs Expenses</h3>
+
+        <button class="date-filter small">6 months ⌄</button>
+      </div>
+
+      <div class="finance-summary">
+        <div>
+          <span class="finance-dot income"></span>
+          <span>Income</span>
+          <strong>{{ totalIncome !== null ? totalIncome : '—' }}</strong>
+        </div>
+
+        <div>
+          <span class="finance-dot expenses"></span>
+          <span>Expenses</span>
+          <strong>{{ totalExpenses !== null ? totalExpenses : '—' }}</strong>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <svg
+          class="finance-chart"
+          viewBox="0 0 600 220"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="Income and expenses trend over six months"
+        >
+          <defs>
+            <linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#183e61" stop-opacity=".18" />
+              <stop offset="100%" stop-color="#183e61" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <g class="chart-grid-lines">
+            <path d="M35 35 H590" />
+            <path d="M35 80 H590" />
+            <path d="M35 125 H590" />
+            <path d="M35 170 H590" />
+          </g>
+
+          <path
+            d="M35 175
+               C80 160 100 135 145 130
+               S200 145 245 110
+               S310 105 355 90
+               S420 105 465 65
+               S535 60 590 30
+               L590 195 L35 195 Z"
+            fill="url(#incomeFill)"
+          />
+
+          <path
+            d="M35 175
+               C80 160 100 135 145 130
+               S200 145 245 110
+               S310 105 355 90
+               S420 105 465 65
+               S535 60 590 30"
+            class="income-line"
+          />
+
+          <path
+            d="M35 190
+               C85 180 110 170 145 165
+               S205 175 245 155
+               S310 160 355 140
+               S415 150 465 125
+               S535 120 590 100"
+            class="expenses-line"
+          />
+        </svg>
+
+        <div class="chart-months">
+          <span>Jan</span>
+          <span>Feb</span>
+          <span>Mar</span>
+          <span>Apr</span>
+          <span>May</span>
+          <span>Jun</span>
+        </div>
+      </div>
+    </article>
+  </section>
+</div>

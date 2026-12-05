@@ -1,6 +1,6 @@
-<app-auth-layout title="Welcome Back" subtitle="Login to your account">
+<app-auth-layout title="Login to your account" subtitle="">
   <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <mat-form-field appearance="outline" class="auth-field">
+    <mat-form-field appearance="outline" class="auth-field" floatLabel="always">
       <mat-label>Email</mat-label>
 
       <input
@@ -22,7 +22,7 @@
       }
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="auth-field">
+    <mat-form-field appearance="outline" class="auth-field" floatLabel="always">
       <mat-label>Password</mat-label>
 
       <input
@@ -72,8 +72,7 @@
   </form>
 
   <p class="auth-create-account">
-    <span>Don’t have an account?</span>
-
-    <button mat-button class="auth-text-button" type="button">Create account</button>
+    <span>Don't have an account?</span>
+    <button mat-button class="auth-text-button" type="button">create account</button>
   </p>
 </app-auth-layout>

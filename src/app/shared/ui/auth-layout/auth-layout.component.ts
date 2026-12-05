@@ -10,7 +10,4 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 export class AuthLayoutComponent {
   @Input({ required: true }) title = '';
   @Input({ required: true }) subtitle = '';
-
-  @Input() brandImage = 'assets/images/buildtrack-mark.svg';
-  @Input() heroImage = 'assets/images/login-cover.png';
 }

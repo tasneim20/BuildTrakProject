@@ -1,0 +1,527 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.dashboard-home {
+  width: 100%;
+  color: #172b42;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #8491a0;
+    font-size: 12px;
+  }
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #e1e5ea;
+  border-radius: 6px;
+  background: #fff;
+  color: #536477;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.date-filter.small {
+  min-height: 28px;
+  font-size: 10px;
+}
+
+/* Statistics */
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 82px;
+  padding: 15px;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(20, 40, 60, 0.025);
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-size: 19px;
+
+  &.gold {
+    background: #fff2cf;
+    color: #d99a00;
+  }
+
+  &.blue {
+    background: #edf3f9;
+    color: #416d98;
+  }
+
+  &.purple {
+    background: #f1edfa;
+    color: #8264bd;
+  }
+
+  &.green {
+    background: #eaf5ef;
+    color: #3b9670;
+  }
+}
+
+.stat-info h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.stat-info p {
+  margin: 5px 0 0;
+  color: #8290a0;
+  font-size: 10px;
+}
+
+.stat-arrow {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  color: #a7b0ba;
+  font-size: 12px;
+}
+
+/* Main Cards */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.45fr;
+  gap: 15px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  min-height: 230px;
+  padding: 18px;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(20, 40, 60, 0.025);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+
+  h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  > button:not(.date-filter) {
+    border: none;
+    background: transparent;
+    color: #8290a0;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .view-all {
+    color: #183e61 !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Progress */
+
+.progress-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 15px;
+  min-height: 160px;
+}
+
+.progress-circle {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 10;
+  }
+
+  .circle-track {
+    stroke: #edf0f3;
+  }
+
+  .circle-value {
+    stroke: #153b5e;
+    stroke-dasharray: 98 100;
+    stroke-linecap: round;
+  }
+}
+
+.circle-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  strong {
+    font-size: 25px;
+  }
+
+  span {
+    margin-top: 4px;
+    color: #8290a0;
+    font-size: 8px;
+  }
+}
+
+.progress-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  min-width: 120px;
+
+  > div {
+    display: grid;
+    grid-template-columns: 8px 1fr auto;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    color: #8491a0;
+  }
+
+  strong {
+    color: #26394e;
+    font-size: 10px;
+  }
+}
+
+.legend-dot,
+.finance-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.completed,
+.income {
+  background: #183e61;
+}
+
+.pending {
+  background: #f5b82e;
+}
+
+.delayed {
+  background: #d86d75;
+}
+
+/* Projects */
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #e9edf2;
+  color: #627c96;
+  font-size: 20px;
+}
+
+.project-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  h4 {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #929eaa;
+    font-size: 9px;
+  }
+}
+
+.project-percentage {
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #fff4d7;
+  color: #a87910;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+.project-progress {
+  height: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #edf0f3;
+}
+
+.project-progress-value {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #183e61 85%, #f5b82e 85%);
+}
+
+/* Activity */
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0f3f6;
+  color: #55718c;
+  font-size: 12px;
+
+  &:first-child {
+    background: #fff2cf;
+    color: #d99a00;
+  }
+}
+
+.activity-details {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #8c99a7;
+    font-size: 9px;
+  }
+}
+
+.activity-time {
+  color: #a0aab5;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+/* Finance Chart */
+
+.finance-summary {
+  display: flex;
+  gap: 30px;
+  margin: 5px 0 14px;
+
+  > div {
+    display: grid;
+    grid-template-columns: 8px auto;
+    gap: 4px 6px;
+    align-items: center;
+    color: #8794a2;
+    font-size: 9px;
+  }
+
+  strong {
+    grid-column: 2;
+    color: #26394e;
+    font-size: 12px;
+  }
+}
+
+.expenses {
+  background: #f5b82e;
+}
+
+.chart-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.finance-chart {
+  display: block;
+  width: 100%;
+  height: 145px;
+  overflow: visible;
+}
+
+.chart-grid-lines {
+  fill: none;
+  stroke: #edf0f3;
+  stroke-width: 1;
+}
+
+.income-line,
+.expenses-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.income-line {
+  stroke: #183e61;
+}
+
+.expenses-line {
+  stroke: #f0b323;
+}
+
+.chart-months {
+  display: flex;
+  justify-content: space-between;
+  color: #9ba5af;
+  font-size: 9px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .progress-content {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 650px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .statistics-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 75px;
+  }
+
+  .dashboard-card {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .progress-content {
+    flex-wrap: nowrap;
+  }
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  width: 100%;
+  color: #94a3b8;
+  font-size: 13px;
+  text-align: center;
+}
+
+.progress-legend p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 380px) {
+  .progress-content {
+    flex-direction: column;
+  }
+}

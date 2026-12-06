@@ -2,8 +2,7 @@
 # BuildTrack
 ### Construction Project Management System
 
-![BuildTrack Dashboard](screenshots/dashboard.webp)
-
+![BuildTrack Dashboard](dashboard.png)
 A web-based construction project management system designed to organize construction operations, monitor project progress, and improve project coordination.
 
 ---
@@ -126,7 +125,7 @@ Backend Repository: [BuildTrack Backend](https://github.com/tasneim20/BuildTrakB
 
 ### Dashboard
 
-![BuildTrack Dashboard](screenshots/dashboard.webp)
+![BuildTrack Dashboard](dashboard.png)
 
 ## Future Improvements
 

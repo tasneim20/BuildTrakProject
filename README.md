@@ -5,7 +5,7 @@
 ```{=html}
 <p align="center">
 ```
-`<img src="screenshots/dashboard.webp" alt="BuildTrack Dashboard" width="100%">`{=html}
+`<img src="dashboard.png" alt="BuildTrack Dashboard" width="100%">`{=html}
 ```{=html}
 </p>
 ```

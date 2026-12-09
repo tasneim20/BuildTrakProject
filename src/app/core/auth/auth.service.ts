@@ -1,29 +1,60 @@
-import { Injectable, signal } from '@angular/core';
-import { delay, Observable, of, tap } from 'rxjs';
-import { AuthSession, LoginCredentials } from './auth.models';
+import { Injectable, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
-/**
- * Replace the in-memory implementation with the real authentication endpoint
- * when the backend contract is available. Keeping it here prevents page
- * components from knowing about transport details.
- */
-@Injectable({ providedIn: 'root' })
+import { Observable, map, switchMap, tap } from 'rxjs';
+
+import { environment } from '../../../environments/environment.local';
+
+import { AuthSession, LoginCredentials, ApiResponse } from './auth.models';
+
+@Injectable({
+  providedIn: 'root',
+})
 export class AuthService {
+  private readonly http = inject(HttpClient);
+
   readonly session = signal<AuthSession | null>(null);
 
   signIn(credentials: LoginCredentials): Observable<AuthSession> {
-    const nextSession: AuthSession = {
-      accessToken: 'local-development-session',
+    const loginRequest = {
       email: credentials.email,
+      password: credentials.password,
     };
 
-    return of(nextSession).pipe(
-      delay(450),
-      tap((session) => this.session.set(session)),
-    );
+    return this.http
+      .post<ApiResponse<null>>(environment.api.auth.login, loginRequest, { withCredentials: true })
+      .pipe(
+        switchMap((response) => {
+          if (!response.success) {
+            throw new Error(response.message);
+          }
+
+          return this.getCurrentUser();
+        }),
+      );
   }
 
-  signOut(): void {
-    this.session.set(null);
+  getCurrentUser(): Observable<AuthSession> {
+    return this.http
+      .get<ApiResponse<AuthSession>>(environment.api.auth.me, { withCredentials: true })
+      .pipe(
+        map((response) => {
+          if (!response.success || !response.data) {
+            throw new Error('Unable to retrieve user information.');
+          }
+
+          return response.data;
+        }),
+        tap((user) => this.session.set(user)),
+      );
+  }
+
+  signOut(): Observable<void> {
+    return this.http
+      .post<ApiResponse<null>>(environment.api.auth.logout, {}, { withCredentials: true })
+      .pipe(
+        tap(() => this.session.set(null)),
+        map(() => undefined),
+      );
   }
 }

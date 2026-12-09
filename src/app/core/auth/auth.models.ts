@@ -5,6 +5,15 @@ export interface LoginCredentials {
 }
 
 export interface AuthSession {
-  accessToken: string;
+  id: number;
+  firstName: string;
+  lastName: string;
   email: string;
+  role: string;
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  message: string;
+  data: T | null;
 }

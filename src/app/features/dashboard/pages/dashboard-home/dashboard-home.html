@@ -67,27 +67,35 @@
       </div>
 
       <div class="project-list">
-        @for (project of projects; track project.name) {
-          <div class="project-item">
-            <div class="project-thumbnail">▧</div>
+        @if (isLoading()) {
+          <div class="empty-state">Loading projects...</div>
+        } @else if (loadError()) {
+          <div class="empty-state">{{ loadError() }}</div>
+        } @else {
+          @for (project of projects; track project.id) {
+            <div class="project-item">
+              <div class="project-thumbnail">▧</div>
 
-            <div class="project-details">
-              <div class="project-title">
-                <div>
-                  <h4>{{ project.name }}</h4>
-                  <p>{{ project.location }}</p>
+              <div class="project-details">
+                <div class="project-title">
+                  <div>
+                    <h4>{{ project.name }}</h4>
+                    <p>{{ project.location }}</p>
+                  </div>
+
+                  <span class="project-percentage">
+                    {{ project.progress !== null ? project.progress + '%' : '—' }}
+                  </span>
                 </div>
 
-                <span class="project-percentage"> {{ project.progress }}% </span>
-              </div>
-
-              <div class="project-progress">
-                <div class="project-progress-value" [style.width.%]="project.progress"></div>
+                <div class="project-progress">
+                  <div class="project-progress-value" [style.width.%]="project.progress ?? 0"></div>
+                </div>
               </div>
             </div>
-          </div>
-        } @empty {
-          <div class="empty-state">No projects available yet.</div>
+          } @empty {
+            <div class="empty-state">No projects available yet.</div>
+          }
         }
       </div>
     </article>

@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+
 import { finalize } from 'rxjs';
+import { Router } from '@angular/router';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -9,6 +12,7 @@ import { MatInputModule } from '@angular/material/input';
 
 import { AuthService } from '../../../../core/auth/auth.service';
 import { AuthLayoutComponent } from '../../../../shared/ui/auth-layout/auth-layout.component';
+
 @Component({
   selector: 'app-login-page',
   standalone: true,
@@ -27,6 +31,7 @@ import { AuthLayoutComponent } from '../../../../shared/ui/auth-layout/auth-layo
 export class LoginPage {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   readonly isSubmitting = signal(false);
   readonly submitMessage = signal<string | null>(null);
@@ -62,19 +67,24 @@ export class LoginPage {
       .pipe(finalize(() => this.isSubmitting.set(false)))
       .subscribe({
         next: () => {
-          this.submitMessage.set('You are signed in.');
+          this.router.navigate(['/dashboard']);
         },
+
         error: (error) => {
-          this.submitMessage.set(
-            error.status === 401
-              ? 'Incorrect email or password.'
-              : 'Unable to sign in. Please try again.',
-          );
+          if (error.status === 401) {
+            this.submitMessage.set('Incorrect email or password.');
+          } else if (error.status === 0) {
+            this.submitMessage.set('Cannot connect to the server. Please try again.');
+          } else {
+            this.submitMessage.set(
+              error.error?.message || error.message || 'Unable to sign in. Please try again.',
+            );
+          }
         },
       });
   }
 
   startGoogleSignIn(): void {
-    this.submitMessage.set('Connect Google OAuth here.');
+    this.submitMessage.set('Google login is not available yet.');
   }
 }

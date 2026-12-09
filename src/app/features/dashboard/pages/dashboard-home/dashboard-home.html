@@ -72,7 +72,7 @@
         } @else if (loadError()) {
           <div class="empty-state">{{ loadError() }}</div>
         } @else {
-          @for (project of projects; track project.id) {
+          @for (project of projects.slice(0, 4); track project.id) {
             <div class="project-item">
               <div class="project-thumbnail">▧</div>
 

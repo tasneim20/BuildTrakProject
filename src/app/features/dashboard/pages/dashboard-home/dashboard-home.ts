@@ -102,7 +102,7 @@ export class DashboardHomeComponent implements OnInit {
 
   private updateProjectsInProgress(projects: Project[]): void {
     this.projects = projects
-      .filter((project) => project.status === 'IN_PROGRESS')
+      .filter((project) => project.status === 'PLANNING' || project.status === 'IN_PROGRESS')
       .map((project) => ({
         id: project.id,
         name: project.name,

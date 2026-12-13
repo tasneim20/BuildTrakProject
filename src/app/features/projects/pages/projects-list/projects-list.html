@@ -1,0 +1,169 @@
+<div class="projects-page">
+  <!-- Page Heading -->
+  <section class="page-heading">
+    <div>
+      <h1>Projects</h1>
+      <p>Track progress, timelines, and status across all your construction projects.</p>
+    </div>
+
+    <button class="add-project-btn" type="button" disabled>
+      <span>+</span>
+      Add New Project
+    </button>
+  </section>
+
+  <!-- Statistics -->
+  <section class="statistics-grid">
+    @for (stat of statistics(); track stat.title) {
+      <article class="stat-card">
+        <div class="stat-icon" [class]="stat.type">
+          {{ stat.icon }}
+        </div>
+
+        <div class="stat-info">
+          <h2>{{ stat.value }}</h2>
+          <p>{{ stat.title }}</p>
+        </div>
+      </article>
+    }
+  </section>
+
+  <!-- Filters -->
+  <section class="filters-bar">
+    <div class="filter-tabs">
+      @for (filter of filters(); track filter.value) {
+        <button
+          type="button"
+          class="filter-tab"
+          [class.active]="selectedFilter() === filter.value"
+          (click)="setFilter(filter.value)"
+        >
+          {{ filter.label }}
+
+          <span>
+            @if (filter.value === 'ALL') {
+              {{ projects().length }}
+            } @else {
+              {{ projects().filter((p) => p.status === filter.value).length }}
+            }
+          </span>
+        </button>
+      }
+    </div>
+
+    <div class="search-box">
+      <span>⌕</span>
+
+      <input
+        type="search"
+        placeholder="Search for a project..."
+        [value]="searchTerm()"
+        (input)="setSearch($any($event.target).value)"
+      />
+    </div>
+  </section>
+
+  <!-- Projects Container -->
+  <section class="projects-container">
+    <div class="projects-heading">
+      <h2>All Projects</h2>
+
+      <span> Showing {{ filteredProjects().length }} of {{ projects().length }} projects </span>
+    </div>
+
+    @if (isLoading()) {
+      <div class="empty-state">Loading projects...</div>
+    } @else if (loadError()) {
+      <div class="empty-state error">
+        {{ loadError() }}
+      </div>
+    } @else {
+      <div class="projects-grid">
+        @for (project of paginatedProjects(); track project.id) {
+          <article class="project-card">
+            <!-- Project Image Placeholder -->
+            <div class="project-image">
+              <div class="image-placeholder">
+                <span>▧</span>
+                <p>Construction Project</p>
+              </div>
+
+              <span class="status-badge" [class]="project.status.toLowerCase()">
+                {{ getStatusLabel(project.status) }}
+              </span>
+            </div>
+
+            <!-- Project Details -->
+            <div class="project-card-body">
+              <h3>{{ project.name }}</h3>
+
+              <p class="project-location">
+                <span>⌖</span>
+                {{ project.locationName || 'Location not specified' }}
+              </p>
+
+              <!-- Progress -->
+              <div class="project-progress">
+                <div class="progress-track">
+                  @if (project.status === 'COMPLETED') {
+                    <div class="progress-value completed" style="width: 100%"></div>
+                  }
+                </div>
+
+                <span>
+                  {{ project.status === 'COMPLETED' ? '100%' : '—' }}
+                </span>
+              </div>
+
+              <!-- Dates -->
+              <div class="project-dates">
+                <div>
+                  <span>▦</span>
+                  <p>Start Date</p>
+                  <strong>{{ formatDate(project.startDate) }}</strong>
+                </div>
+
+                <div>
+                  <span>▦</span>
+                  <p>End Date</p>
+                  <strong>{{ formatDate(project.endDate) }}</strong>
+                </div>
+              </div>
+
+              <button class="view-details-btn" type="button" disabled>View Details</button>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">No projects found.</div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button
+            type="button"
+            [disabled]="currentPage() === 1"
+            (click)="goToPage(currentPage() - 1)"
+          >
+            ‹
+          </button>
+
+          @for (page of pageNumbers(); track page) {
+            <button type="button" [class.active]="currentPage() === page" (click)="goToPage(page)">
+              {{ page }}
+            </button>
+          }
+
+          <button
+            type="button"
+            [disabled]="currentPage() === totalPages()"
+            (click)="goToPage(currentPage() + 1)"
+          >
+            ›
+          </button>
+        </div>
+      }
+    }
+  </section>
+</div>

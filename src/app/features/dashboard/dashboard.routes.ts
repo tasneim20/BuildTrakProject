@@ -7,4 +7,8 @@ export const DASHBOARD_ROUTES: Routes = [
       import('./pages/dashboard-home/dashboard-home').then((m) => m.DashboardHomeComponent),
     title: 'Dashboard | BuildTrack',
   },
+  {
+    path: 'projects',
+    loadChildren: () => import('../projects/projects.routes').then((m) => m.PROJECTS_ROUTES),
+  },
 ];

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 
 import { ProjectService } from '../../../../core/projects/project.service';
 import { Project } from '../../../../core/projects/project.models';
+import { RouterLink } from '@angular/router';
 
 interface DashboardStatistic {
   title: string;
